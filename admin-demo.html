@@ -249,8 +249,8 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px var(--sky)}
     <div class="adm-head">
       <span class="eyebrow">관리자 결재실</span>
       <h1>고치고 저장하면 <mark>홈페이지에 바로</mark> 올라가요.</h1>
-      <div class="warn" style="display:block;margin-top:14px">👀 <b>구경 모드</b>예요. 진짜 관리자 화면과 똑같이 생겼지만 비밀번호도, 저장 기능도 없어요. 마음껏 눌러 보셔도 홈페이지는 안 바뀌어요.</div>
-      <p class="desc" style="margin-top:8px">저장하면 깃허브의 파일이 바뀌고, 1분 안팎으로 홈페이지에 반영돼요.</p>
+      <div class="warn" style="display:block;margin-top:14px">👀 <b>구경 모드</b>예요. 진짜 관리자 화면과 또같이 생겼지만 비밀번호도, 저장 기능도 없어요. 마음껏 눌러 보셔도 홈페이지는 안 바뀔어요.</div>
+      <p class="desc" style="margin-top:8px">저장하면 깃허브의 파일이 바뀔고, 1분 안팔으로 홈페이지에 반영돼요.</p>
     </div>
     <div class="warn" id="pwWarn" hidden>⚠ 지금 비밀번호가 12자보다 짧아요. admin.html이 공개 저장소에 있으니 더 긴 비밀번호로 바꾸는 걸 추천해요.</div>
 
@@ -305,7 +305,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px var(--sky)}
 
     <section class="block" id="indexBlock" hidden>
       <h2><span class="num">5</span>index.html 바꾸기</h2>
-      <p class="desc">채팅에서 받은 새 index.html 코드를 통째로 붙여 넣고 바꾸면 홈페이지 화면이 바뀌어요. 아래쪽 저장 바는 2~4번 내용만 저장해요.</p>
+      <p class="desc">채팅에서 받은 새 index.html 코드를 통째로 붙여 넣고 바꾸면 홈페이지 화면이 바뀝요. 아래쪽 저장 바는 2~4번 내용만 저장해요.</p>
       <div class="card">
         <p class="ok" id="idxStatus">불러오는 중…</p>
         <p class="desc" id="idxHint"></p>
@@ -343,7 +343,7 @@ document.addEventListener('click', e => {
   if (!t) return;
   e.preventDefault(); e.stopImmediatePropagation(); demoNo();
 }, true);
-/* ===== 로그인 비밀번호 해시 (초기 설정 화면에서 만든 줄로 바꿔 넣기) ===== */
+/* ===== 로그인 비밀번호 해시 (초기 설정 화면에서 만든 줄로 바꾸어 넣기) ===== */
 const PASSWORD_HASH = "" /* 구경 모드: 로그인 없음 */;
 /* ====================================================================== */
 const SALT = "ai-simalseo-admin-v1";
@@ -584,7 +584,7 @@ async function loadRemote(res){
   let data;
   try { data = normalize(JSON.parse(decodeContent(res.json.content))); }
   catch (e) {
-    setConn('data.json 내용이 깨져 있어요', '아래 "이전 판으로 되돌리기"를 열어 멀쩡했던 판으로 돌려 주세요.');
+    setConn('data.json 내용이 깨져 있어요', '아래 "이전 판으로 되돌리기"를 열어 멀지했던 판으로 돌려 주세요.');
     $('#editArea').hidden = true; $('#save').disabled = true;
     $('#dataHistBox').open = true;
     return;
@@ -693,7 +693,7 @@ function refresh(){
   bar.classList.toggle('dirty', dirty);
   bar.classList.toggle('saved', !dirty && !!lastSaved);
   $('#dirtyMsg').textContent = dirty ? '고친 내용이 있어요 (아직 저장 안 됨)'
-    : lastSaved ? lastSaved + ' 저장됨 · 1분 안팎으로 홈페이지에 반영'
+    : lastSaved ? lastSaved + ' 저장됨 · 1분 안팔으로 홈페이지에 반영'
     : '고친 내용 없음';
   $('#revert').disabled = !dirty;
 }
@@ -741,7 +741,7 @@ $('#save').addEventListener('click', async () => {
     lastSaved = hhmm();
     refresh();
     if ($('#dataHistBox').open) loadHistory(FILE, $('#dataHist'));
-    toast('결재 완료! 1분 안팎으로 홈페이지에 반영돼요.');
+    toast('결재 완료! 1분 안팔으로 홈페이지에 반영돼요.');
   } catch (e) {
     toast('깃허브에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
   } finally {
@@ -773,7 +773,7 @@ function checkIndex(code){
   if (!t) return { blocks, warns, empty:true };
   if (!/^<!doctype html/i.test(t)) blocks.push('맨 앞이 <!DOCTYPE html>이 아니에요. 앞부분이 빠졌거나 다른 글자가 같이 복사됐어요.');
   if (!/<\/html>$/i.test(t)) blocks.push('맨 끝 </html>이 없어요. 코드 끝부분이 잘렸어요.');
-  if (INDEX_TEXT && t === INDEX_TEXT.trim()) blocks.push('지금 홈페이지의 index.html과 똑같아요.');
+  if (INDEX_TEXT && t === INDEX_TEXT.trim()) blocks.push('지금 홈페이지의 index.html과 또같아요.');
   if (!/data\.json/.test(t)) warns.push('data.json을 읽는 부분이 없어요. 이대로 바꾸면 공지·시리즈가 화면에서 사라져요.');
   if (INDEX_TEXT && byteLen(t) < byteLen(INDEX_TEXT) / 2) warns.push('지금 파일(' + kb(byteLen(INDEX_TEXT)) + ')보다 크기가 절반 이하로 줄었어요. 일부만 복사됐을 수 있어요.');
   return { blocks, warns, empty:false };
@@ -826,7 +826,7 @@ $('#idxSave').addEventListener('click', async () => {
     INDEX_SHA = res.json.content.sha;
     INDEX_TEXT = code + '\n';
     $('#indexCode').value = '';
-    toast('결재 완료! 1분 안팎으로 홈페이지에 반영돼요.');
+    toast('결재 완료! 1분 안팔으로 홈페이지에 반영돼요.');
     loadIndexInfo();
   } catch (e) {
     toast('깃허브에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
@@ -894,7 +894,7 @@ async function revertTo(path, c, box){
     if (oldB64 === cur.json.content.replace(/\s/g, '')) { toast('고른 판이 지금 판과 내용이 같아요.'); return; }
     const res = await putFile(path, oldB64, cur.json.sha, '되돌리기: ' + path + ' ← ' + fmtWhen(c) + ' 판 (' + stamp() + ')');
     if (!res.ok) { toast(errText(res, path)); return; }
-    toast('되돌렸어요! 1분 안팎으로 홈페이지에 반영돼요.');
+    toast('되돌렸어요! 1분 안팔으로 홈페이지에 반영돼요.');
     if (path === FILE) { await loadRemote(); loadHistory(FILE, box); }
     else { await loadIndexInfo(); }
   } catch (e) {
@@ -910,5 +910,6 @@ $('#dataHistBox').addEventListener('toggle', () => {
 
 window.addEventListener('beforeunload', e => { if (hasUnsaved()) { e.preventDefault(); e.returnValue = ''; } });
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "87fb27b66fdf4f989e2e63cf4e38fcfb"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

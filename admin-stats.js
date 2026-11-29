@@ -15,8 +15,13 @@
     '.stat b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1.1}' +
     '.stat span{font-size:13px;font-weight:700;color:#555}' +
     '.stats-card .desc{margin-top:12px;font-size:13.5px}' +
-    '.q-list{list-style:none;margin-top:6px;font-size:14px}' +
-    '.q-list li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #ccc}';
+    '.q-wrap{margin-top:16px;border-top:2px dashed #ccc;padding-top:12px;overflow-x:auto}' +
+    '.q-wrap h4{font-size:15px;font-weight:900;margin-bottom:6px}' +
+    '.q-table{width:100%;border-collapse:collapse;font-size:14px}' +
+    '.q-table th{font-size:12.5px;font-weight:800;color:#555;text-align:right;padding:4px 6px;border-bottom:2px solid var(--ink)}' +
+    '.q-table th:first-child,.q-table td:first-child{text-align:left}' +
+    '.q-table td{padding:6px;border-bottom:1px dashed #ccc;text-align:right;font-weight:700;white-space:nowrap}' +
+    '.q-table td:first-child{white-space:normal;word-break:break-all;font-weight:800}';
   var style = document.createElement('style');
   style.textContent = css;
   document.head.appendChild(style);
@@ -83,19 +88,33 @@
     if (s.range && s.range.start && s.range.end) sText = md(s.range.start) + ' ~ ' + md(s.range.end) + ' 기록이에요. ' + sText;
     c2.appendChild(el('p', 'desc', sText));
     if (!imp) c2.appendChild(el('p', 'desc', '아직 구글 검색에 보인 기록이 없어요.'));
-    var qs = Array.isArray(s.topQueries) ? s.topQueries.slice(0, 5) : [];
+
+    // 많이 찾은 검색어 5개 (보인 수 · 누른 수)
+    var qs = (Array.isArray(s.topQueries) ? s.topQueries : []).filter(function (q) {
+      return q && (q.query || q.q || (q.keys && q.keys[0]));
+    }).slice(0, 5);
     if (qs.length) {
-      c2.appendChild(el('p', 'desc', '많이 찾은 검색어'));
-      var ul = el('ul', 'q-list');
+      var wrap = el('div', 'q-wrap');
+      wrap.appendChild(el('h4', null, '많이 찾은 검색어 ' + qs.length + '개'));
+      var tb = el('table', 'q-table');
+      var head = el('tr');
+      head.appendChild(el('th', null, '검색어'));
+      head.appendChild(el('th', null, '보인 수'));
+      head.appendChild(el('th', null, '누른 수'));
+      var thead = el('thead'); thead.appendChild(head); tb.appendChild(thead);
+      var tbody = el('tbody');
       qs.forEach(function (q) {
-        var name = q.query || q.q || (q.keys && q.keys[0]) || '';
-        if (!name) return;
-        var li = el('li');
-        li.appendChild(el('span', null, name));
-        li.appendChild(el('span', null, num(q.clicks) + '클릭'));
-        ul.appendChild(li);
+        var tr = el('tr');
+        tr.appendChild(el('td', null, q.query || q.q || q.keys[0]));
+        tr.appendChild(el('td', null, num(q.impressions)));
+        tr.appendChild(el('td', null, num(q.clicks)));
+        tbody.appendChild(tr);
       });
-      c2.appendChild(ul);
+      tb.appendChild(tbody);
+      wrap.appendChild(tb);
+      c2.appendChild(wrap);
+    } else if (imp) {
+      c2.appendChild(el('p', 'desc', '검색어 기록이 아직 없어요.'));
     }
     box.appendChild(c2);
 

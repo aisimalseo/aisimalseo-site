@@ -106,7 +106,10 @@ def search_console():
                 "ctr": round(row["ctr"], 4), "position": round(row["position"], 1)}
 
     days = [{"date": r["keys"][0], **pack(r)} for r in ask("date", 100)]
-    queries = [{"query": r["keys"][0], **pack(r)} for r in ask("query", 10)]
+    queries = [{"query": r["keys"][0], **pack(r)} for r in ask("query", 25)]
+    # 눌린 수가 많은 순, 같으면 보인 수가 많은 순으로 5개만
+    queries.sort(key=lambda q: (q["clicks"], q["impressions"]), reverse=True)
+    queries = queries[:5]
     clicks = sum(d["clicks"] for d in days)
     imps = sum(d["impressions"] for d in days)
     return {

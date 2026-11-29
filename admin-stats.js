@@ -1,6 +1,8 @@
 /* 관리자 맨 위 '방문자·검색 한눈에' — stats.json을 읽어서 보여 줘요 */
 (function () {
   var STATS_URL = "https://aisimalseo.github.io/aisimalseo-site/stats.json";
+  // 네이버 서치어드바이저 주소 (사이트 리포트 주소를 알게 되면 여기만 바꾸면 돼요)
+  var NAVER_URL = "https://searchadvisor.naver.com/";
   var box = document.getElementById('statsBox');
   var desc = document.getElementById('statsDesc');
   var btn = document.getElementById('statsReload');
@@ -9,6 +11,7 @@
   var css =
     '.stats-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}' +
     '.stats-top .desc{margin:0}' +
+    '.stats-acts{display:flex;gap:8px;flex-wrap:wrap}' +
     '.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}' +
     '.stats-card h3{font-size:17px;font-weight:900;margin-bottom:12px}' +
     '.stat-row{display:flex;gap:22px;flex-wrap:wrap}' +
@@ -32,6 +35,21 @@
     if (text != null) e.textContent = text;
     return e;
   }
+
+  // 네이버 서치어드바이저 버튼 (새 창으로 열림) — 숨김 버튼과 나란히 놓기
+  var acts = el('div', 'stats-acts');
+  var naver = el('a', 'btn btn-white btn-sm', 'N 네이버 서치어드바이저 리포트 ↗');
+  naver.href = NAVER_URL;
+  naver.target = '_blank';
+  naver.rel = 'noopener noreferrer';
+  if (btn && btn.parentNode) {
+    btn.parentNode.insertBefore(acts, btn);
+    acts.appendChild(naver);
+    acts.appendChild(btn);
+  } else {
+    desc.parentNode.appendChild(naver);
+  }
+
   function num(n) { return (Number(n) || 0).toLocaleString('ko-KR'); }
   function pad(n) { return String(n).padStart(2, '0'); }
   function md(s) {

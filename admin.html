@@ -252,6 +252,15 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px var(--sky)}
     </div>
     <div class="warn" id="pwWarn" hidden>⚠ 지금 비밀번호가 12자보다 짧아요. admin.html이 공개 저장소에 있으니 더 긴 비밀번호로 바꾸는 걸 추천해요.</div>
 
+    <section class="block" id="statsBlock">
+      <h2><span class="num">📊</span>방문자·검색 한눈에</h2>
+      <div class="stats-top">
+        <p class="desc" id="statsDesc">숫자 불러오는 중…</p>
+        <button class="btn btn-white btn-sm" id="statsReload" type="button">↻ 숫자 새로고침</button>
+      </div>
+      <div class="stats-grid" id="statsBox"></div>
+    </section>
+
     <section class="block">
       <h2><span class="num">1</span>깃허브 연결</h2>
       <div class="card">
@@ -904,6 +913,7 @@ $('#dataHistBox').addEventListener('toggle', () => {
 
 window.addEventListener('beforeunload', e => { if (hasUnsaved()) { e.preventDefault(); e.returnValue = ''; } });
 </script>
+<script src="admin-stats.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "87fb27b66fdf4f989e2e63cf4e38fcfb"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -18,7 +18,7 @@
     $('count').textContent = '제품 ' + list.length + '개';
     $('grid').innerHTML = list.slice(0, shown).map(function (x) {
       var p = x.pick ? '<div class="pick">' + new Array(x.pick + 1).join(STAR) + '</div>' : '';
-      return '<div class="card"><div class="thumb"><img alt="" src="' + x.thumb + '">' + p + (x.isNew ? '<span class="new">NEW</span>' : '') +
+      return '<div class="card"><div class="thumb"><img alt="" src="' + x.thumb + '" onerror="this.onerror=null;this.src='' + x.thumb0 + ''">' + p + (x.isNew ? '<span class="new">NEW</span>' : '') +
         '</div><div class="info"><div class="name">' + x.name + '</div></div></div>';
     }).join('');
     var left = list.length - shown;

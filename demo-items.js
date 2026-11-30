@@ -29,14 +29,15 @@
       k++;
       var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="' + c.color + '"/>' +
         ICON[c.key].replace(/INK/g, c.ink) + '</svg>';
-      items.push({ id: k, cat: c.key, name: n, thumb: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
+      // 261201 사장님 "실제 이미지가 들어가야지" → 물론이가 만든 상품 사진(img/demo/분류-번호.jpg), 없으면 그림
+      items.push({ id: k, cat: c.key, name: n, thumb: 'img/demo/' + c.key + '-' + (i + 1) + '.jpg', thumb0: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
         pick: (k % 7 === 0) ? 2 : (k % 5 === 0 ? 1 : 0), isNew: (i < 2 && ci < 3) });
     });
   });
   window.DEMO = {
     cats: CATS.map(function (c) { return { key: c.key, label: c.label }; }),
     items: items,
-    notice1: '데모 페이지예요 — 실제 상품·구매 링크가 아닌 견본입니다.',
-    notice2: ' 실제 상품 모음엔 이 자리에 제휴 수수료 문구를 넣어요.'
+    notice1: '이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+    notice2: '(데모 견본 — 실제 상품·구매 링크가 아니에요)'
   };
 })();

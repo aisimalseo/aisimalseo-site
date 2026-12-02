@@ -1,7 +1,7 @@
 {
   "notice": {
-    "text": "사장편 3편 공개! AI 처음엔 뭘 써야 할까?",
-    "link": "https://youtu.be/aUl0mVfWnqo"
+    "text": "실전 3편 공개! 방문자 통계·구글 검색 숫자를 한 화면에",
+    "link": "https://youtu.be/2eH964Dqa-A"
   },
   "links": {
     "channel": "https://www.youtube.com/@aisimalseo",
@@ -17,7 +17,7 @@
       "name": "실전편",
       "sub": "따라 하기",
       "desc": "AI로 실제 일을 끝내는 과정을 그대로 보여 줍니다. 지금 보고 계신 이 홈페이지 만들기 같은 것도요.",
-      "video": "https://youtu.be/3ACrxU-ys98",
+      "video": "https://youtu.be/2eH964Dqa-A",
       "episodes": [
         {
           "title": "1편 · 0원 홈페이지 만들기",
@@ -27,6 +27,11 @@
         {
           "title": "2편 · 말만 하면 바뀌는 0원 연결법",
           "video": "https://youtu.be/3ACrxU-ys98",
+          "status": ""
+        },
+        {
+          "title": "3편 · 방문자 통계·구글 검색 숫자 한 화면에",
+          "video": "https://youtu.be/2eH964Dqa-A",
           "status": ""
         }
       ],

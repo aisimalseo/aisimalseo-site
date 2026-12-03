@@ -7,7 +7,6 @@ const FALLBACK_CHANNEL = "https://www.youtube.com/@aisimalseo";
 const COLORS = { sky:'var(--sky)', yellow:'var(--yellow)', orange:'var(--orange)', lime:'var(--lime)', pink:'var(--pink)' };
 const PAGE = document.body.dataset.page || 'home';
 const NEW_DAYS = 7;   // 공개 뒤 며칠 동안 NEW 표시
-const SHOW_N = 3;     // 홈 시리즈 카드에 처음 보여 줄 편 수
 
 const MENU = [
   { key:'home',    href:'./',            label:'홈' },
@@ -33,8 +32,7 @@ function buildChrome(){
     NENEP +
     '<div class="notice" id="notice" hidden><a class="notice-body" id="noticeBody"><span class="tag">공지</span><span id="noticeText"></span></a><button class="notice-close" id="noticeClose" aria-label="공지 닫기">×</button></div>' +
     '<aside class="side"><div class="side-card"><a href="./" class="brand"><svg><use href="#nenep"/></svg>AI 시말서</a>' +
-    '<nav>' + nav + '<hr><a class="sm" href="./#res">📋 가져갈 자료</a><a class="sm" href="./#report">🚨 사고 제보</a></nav></div>' +
-    '<a class="btn btn-yellow" href="admin-demo.html">👀 관리자 화면 구경하기</a>' +
+    '<nav>' + nav + '</nav></div>' +
     '<a class="btn btn-red" data-link="subscribe"><span class="yt-dot"></span>구독하러 가기</a></aside>' +
     '<header class="topbar"><div class="topbar-row"><a href="./" class="brand" style="padding:0"><svg><use href="#nenep"/></svg>AI 시말서</a>' +
     '<a class="btn btn-red" data-link="subscribe">구독하러 가기</a></div><nav class="chips">' + chips + '</nav></header>');
@@ -131,74 +129,22 @@ function renderLatest(series){
   all.slice(0, 4).forEach(x => box.appendChild(videoCard(x.ep, x.s, true)));
 }
 
-/* ---------- 홈: 요일 시간표 ---------- */
-function renderWeek(series){
-  const box = $('#week'); if (!box) return;
-  const order = { '월':1,'화':2,'수':3,'목':4,'금':5,'토':6,'일':7 };
-  const rows = series.filter(s => s.day).map(s => {
-    const d = (s.day.match(/([월화수목금토일])요일/) || [])[1] || '';
-    return { s, d, when: s.day.replace(/^매주\s*[월화수목금토일]요일\s*/, '') };
-  }).sort((a, b) => (order[a.d] || 9) - (order[b.d] || 9));
-  rows.forEach(r => {
-    const a = document.createElement('a');
-    a.className = 'day'; a.href = r.s.page || './';
-    a.style.setProperty('--c', color(r.s));
-    a.innerHTML = '<b>' + esc(r.d) + '</b><div><span>' + esc(r.s.name) + '</span><small>' + esc(r.when) + ' 공개</small></div>';
-    box.appendChild(a);
-  });
-}
-
-/* ---------- 홈: 시리즈 카드 (최신 3편 + 더보기) ---------- */
-function epItem(ep){
-  const url = http(ep.video);
-  const li = document.createElement('li');
-  const el = document.createElement(url ? 'a' : 'div');
-  el.className = url ? 'ep' : 'ep soon';
-  const t = document.createElement('span'); t.textContent = ep.title || '';
-  const st = document.createElement('span');
-  st.className = 'ep-state' + (url && isNew(ep.date) ? ' ep-new' : '');
-  st.textContent = url ? (isNew(ep.date) ? 'NEW →' : '보기 →') : ((ep.status || '').trim() || '공개 예정');
-  el.append(t, st);
-  if (url) linkTo(el, url);
-  li.appendChild(el);
-  return li;
-}
-function renderSeriesCards(series, failed, channel){
+/* ---------- 홈: 시리즈 카드 (261204 정리: 이름·요일·한 줄만, 편 목록은 시리즈 페이지에) ---------- */
+function renderSeriesCards(series, failed){
   const grid = $('#seriesGrid'); if (!grid) return;
   if (failed) { grid.innerHTML = '<p class="load-fail">시리즈를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; return; }
   series.forEach(s => {
-    const art = document.createElement('article');
-    art.className = 'folder';
-    art.style.setProperty('--c', color(s));
-    art.innerHTML =
-      '<span class="tab">📁 ' + esc(s.tab) + '</span>' +
-      '<div class="folder-top"><h3>' + esc(s.name) + '</h3>' + (s.sub ? '<span class="sub">' + esc(s.sub) + '</span>' : '') + '</div>' +
-      (s.day ? '<div class="when">🗓 ' + esc(s.day) + ' 공개</div>' : '') +
-      '<p class="desc">' + esc(s.desc) + '</p>';
-    const eps = newestFirst(s.episodes);
-    if (eps.length) {
-      const ul = document.createElement('ul'); ul.className = 'eps';
-      eps.forEach((ep, i) => { const li = epItem(ep); if (i >= SHOW_N) li.hidden = true; ul.appendChild(li); });
-      art.appendChild(ul);
-      if (eps.length > SHOW_N) {
-        const more = document.createElement('button');
-        more.className = 'ep-more'; more.type = 'button';
-        const label = () => '더보기 (' + (eps.length - SHOW_N) + '편 더) ▾';
-        more.textContent = label();
-        more.addEventListener('click', () => {
-          const open = more.dataset.open === '1';
-          $$('li', ul).forEach((li, i) => { if (i >= SHOW_N) li.hidden = open; });
-          more.dataset.open = open ? '' : '1';
-          more.textContent = open ? label() : '접기 ▴';
-        });
-        art.appendChild(more);
-      }
-    }
-    const foot = document.createElement('div');
-    foot.className = 'folder-foot';
-    foot.innerHTML = '<a class="go" href="' + esc(s.page || './') + '">' + esc(s.name) + ' 전체 보기 →</a>';
-    art.appendChild(foot);
-    grid.appendChild(art);
+    const n = (Array.isArray(s.episodes) ? s.episodes : []).filter(e => http((e || {}).video)).length;
+    const a = document.createElement('a');
+    a.className = 'scard'; a.href = s.page || './';
+    a.style.setProperty('--c', color(s));
+    a.innerHTML =
+      '<span class="scard-tab">' + esc(s.sub || '') + '</span>' +
+      '<b>' + esc(s.name) + '</b>' +
+      '<span class="scard-when">🗓 ' + esc((s.day || '').replace(/^매주\s*/, '')) + '</span>' +
+      '<p>' + esc(s.desc) + '</p>' +
+      '<span class="go">' + n + '편 보러 가기 →</span>';
+    grid.appendChild(a);
   });
 }
 
@@ -271,7 +217,7 @@ function bindCopy(){
 /* ---------- 옛 주소(#rules 등)로 들어오면 새 페이지로 ---------- */
 function redirectOldHash(){
   if (PAGE !== 'home') return;
-  const map = { '#rules':'simal.html#rules', '#prompts':'silleon.html#prompts', '#memory':'sajang.html#memory', '#howto':'silleon.html#howto', '#series':'#seriesSec' };
+  const map = { '#rules':'simal.html#rules', '#prompts':'silleon.html#prompts', '#memory':'sajang.html#memory', '#howto':'silleon.html#howto', '#series':'#seriesSec', '#res':'#seriesSec' };
   const to = map[location.hash];
   if (to) location.replace(to);
 }
@@ -292,7 +238,7 @@ bindCopy();
   if (!L.channel) L.channel = FALLBACK_CHANNEL;
   const series = Array.isArray(data.series) ? data.series : [];
   renderNotice(data.notice || {});
-  if (PAGE === 'home') { renderLatest(series); renderWeek(series); renderSeriesCards(series, !ok, L.channel); }
+  if (PAGE === 'home') { renderLatest(series); renderSeriesCards(series, !ok); }
   else renderSeriesPage(series, !ok, L.channel);
   bindLinks(L);
 })();

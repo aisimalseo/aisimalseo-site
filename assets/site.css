@@ -293,3 +293,31 @@ a.ep:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* 261204 홈 정리: 시리즈 카드 4장·제보 한 줄 */
+.scard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.scard{display:flex;flex-direction:column;gap:6px;background:#fff;border:2px solid var(--ink);border-top:12px solid var(--c);border-radius:14px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;color:inherit}
+.scard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.scard-tab{align-self:flex-start;font-size:12px;font-weight:800;background:var(--c);border:2px solid var(--ink);border-radius:6px;padding:0 8px}
+.scard b{font-size:22px;font-weight:900;letter-spacing:-.03em}
+.scard-when{font-size:13px;color:#666;font-weight:700}
+.scard p{font-size:14px;color:#333;flex:1}
+.scard .go{font-weight:800;font-size:14px}
+.report-strip{display:flex;align-items:center;gap:20px;background:#FFFBE6;border:2px dashed var(--ink);border-radius:16px;padding:18px 24px}
+.report-strip .nenep-report{width:72px}
+.report-text{flex:1}
+.report-text h2{font-size:clamp(20px,2.4vw,26px)}
+.report-text p{color:#444;font-size:15px;margin-top:4px}
+.report-strip .template-btns{margin-top:0}
+@media (max-width:1180px){ .scard-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:900px){
+  .report-strip{flex-wrap:wrap;padding:16px}
+  .report-strip .nenep-report{width:56px}
+  .scard-grid{gap:12px}
+  .scard{padding:12px 14px}
+  .scard b{font-size:18px}
+  .scard p{display:none}
+}
+/* 새 영상 4개는 한 줄에(넓은 화면 4칸, 좁으면 2칸) — 3+1로 끊겨 보이던 것 */
+#latest{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1180px){ #latest{grid-template-columns:1fr 1fr} }

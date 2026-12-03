@@ -1,6 +1,6 @@
 /* 관리자 맨 위 '방문자·검색 한눈에' — stats.json을 읽어서 보여 줘요 */
 (function () {
-  var STATS_URL = "https://aisimalseo.github.io/aisimalseo-site/stats.json";
+  var STATS_URL = "https://aisimalseo.com/stats.json";
   // 네이버 서치어드바이저 주소 (사이트 리포트 주소를 알게 되면 여기만 바꾸면 돼요)
   var NAVER_URL = "https://searchadvisor.naver.com/";
   var box = document.getElementById('statsBox');

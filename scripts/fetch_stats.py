@@ -86,7 +86,9 @@ def search_console():
         entries = [e["siteUrl"] for e in r.json().get("siteEntry", [])]
         if not entries:
             raise RuntimeError("서비스 계정이 볼 수 있는 서치 콘솔 사이트가 없어요 (사용자로 추가했는지 확인)")
-        site = next((s for s in entries if "aisimalseo" in s.lower()), entries[0])
+        # 261204 새 주소 aisimalseo.com(도메인 속성)을 먼저, 없으면 옛 github.io 속성
+        site = (next((s for s in entries if s.lower() == "sc-domain:aisimalseo.com"), None)
+                or next((s for s in entries if "aisimalseo" in s.lower()), entries[0]))
 
     url = ("https://www.googleapis.com/webmasters/v3/sites/"
            + urllib.parse.quote(site, safe="") + "/searchAnalytics/query")

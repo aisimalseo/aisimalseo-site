@@ -13,7 +13,9 @@ const MENU = [
   { key:'silleon', href:'silleon.html',  label:'실전편',      c:'yellow' },
   { key:'sajang',  href:'sajang.html',   label:'사장편',      c:'orange' },
   { key:'info',    href:'info.html',     label:'AI 1분 정보', c:'lime' },
-  { key:'simal',   href:'simal.html',    label:'시말서',      c:'sky' }
+  { key:'simal',   href:'simal.html',    label:'시말서',      c:'sky' },
+  { hr:true },
+  { key:'tools',   href:'tools.html',    label:'네넵이가 사용하는 도구', c:'pink' }
 ];
 
 const NENEP = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nenep" viewBox="0 0 200 230"><line x1="100" y1="46" x2="100" y2="18" stroke="#1B1E1C" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="14" r="9" fill="#E5484D" stroke="#1B1E1C" stroke-width="4"/><circle cx="22" cy="142" r="16" fill="#8ED4F5" stroke="#1B1E1C" stroke-width="5"/><circle cx="178" cy="142" r="16" fill="#8ED4F5" stroke="#1B1E1C" stroke-width="5"/><circle cx="100" cy="126" r="80" fill="#8ED4F5" stroke="#1B1E1C" stroke-width="5"/><path d="M44 100 A62 62 0 0 1 84 56" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".55"/><rect x="48" y="80" width="104" height="66" rx="30" fill="#EAF8FF" stroke="#1B1E1C" stroke-width="5"/><ellipse cx="80" cy="110" rx="8" ry="11" fill="#1B1E1C"/><ellipse cx="120" cy="110" rx="8" ry="11" fill="#1B1E1C"/><circle cx="83" cy="106" r="3" fill="#fff"/><circle cx="123" cy="106" r="3" fill="#fff"/><ellipse cx="63" cy="128" rx="8" ry="5" fill="#FFAFB8"/><ellipse cx="137" cy="128" rx="8" ry="5" fill="#FFAFB8"/><path d="M90 132 Q100 124 110 132" stroke="#1B1E1C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M162 70 q9 12 0 19 q-9 -7 0 -19z" fill="#fff" stroke="#1B1E1C" stroke-width="3"/><path d="M80 168 L100 179 L120 168 L116 160 L100 167 L84 160Z" fill="#fff" stroke="#1B1E1C" stroke-width="4" stroke-linejoin="round"/><path d="M93 174 L107 174 L104 184 L96 184Z" fill="#E5484D" stroke="#1B1E1C" stroke-width="4" stroke-linejoin="round"/><path d="M96 184 L104 184 L112 214 L100 226 L88 214Z" fill="#E5484D" stroke="#1B1E1C" stroke-width="4" stroke-linejoin="round"/></symbol></svg>';
@@ -24,10 +26,10 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 
 /* ---------- 메뉴·공지·바닥글 ---------- */
 function buildChrome(){
-  const nav = MENU.map(m =>
+  const nav = MENU.map(m => m.hr ? '<hr>' :
     '<a href="' + m.href + '"' + (m.key === PAGE ? ' class="active" aria-current="page"' : '') + '>' +
     '<i style="--dot:' + (m.c ? COLORS[m.c] : '#fff') + '"></i>' + m.label + '</a>').join('');
-  const chips = MENU.map(m => '<a href="' + m.href + '"' + (m.key === PAGE ? ' class="active"' : '') + '>' + m.label + '</a>').join('');
+  const chips = MENU.filter(m => !m.hr).map(m => '<a href="' + m.href + '"' + (m.key === PAGE ? ' class="active"' : '') + '>' + m.label + '</a>').join('');
   document.body.insertAdjacentHTML('afterbegin',
     NENEP +
     '<div class="notice" id="notice" hidden><a class="notice-body" id="noticeBody"><span class="tag">공지</span><span id="noticeText"></span></a><button class="notice-close" id="noticeClose" aria-label="공지 닫기">×</button></div>' +
@@ -41,7 +43,7 @@ function buildChrome(){
     '<h2>네넵이는 오늘도<br>사고 칠 예정입니다.</h2>' +
     '<p class="lead">구독해서 감시해 주세요. 사장님 혼자서는 감당이 안 됩니다.</p>' +
     '<a class="btn btn-red" data-link="subscribe"><span class="yt-dot"></span>구독하러 가기</a>' +
-    '<nav class="footer-nav">' + MENU.map(m => '<a href="' + m.href + '">' + m.label + '</a>').join('') + '<a href="admin-demo.html">관리자 화면 구경</a></nav>' +
+    '<nav class="footer-nav">' + MENU.filter(m => !m.hr).map(m => '<a href="' + m.href + '">' + m.label + '</a>').join('') + '<a href="admin-demo.html">관리자 화면 구경</a></nav>' +
     '<small>© AI 시말서 · 이 페이지도 AI가 만들었습니다</small></footer>' +
     '<div class="toast" id="toast" role="status" aria-live="polite"></div>');
 }

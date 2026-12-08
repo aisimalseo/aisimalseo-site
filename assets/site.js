@@ -7,6 +7,9 @@ const FALLBACK_CHANNEL = "https://www.youtube.com/@aisimalseo";
 const COLORS = { sky:'var(--sky)', yellow:'var(--yellow)', orange:'var(--orange)', lime:'var(--lime)', pink:'var(--pink)' };
 const PAGE = document.body.dataset.page || 'home';
 const NEW_DAYS = 7;   // 공개 뒤 며칠 동안 NEW 표시
+/* 261208 영어 화면: assets/en.js가 있으면 그걸로, 없으면 한국어 그대로 */
+const I = window.I18N || { lang:'ko', en:false, t:k => k, f:(o, k) => (o || {})[k], apply(){}, reveal(){}, set(){} };
+const EN = I.en, t = I.t, f = I.f;
 
 const MENU = [
   { key:'home',    href:'./',            label:'홈' },
@@ -28,23 +31,28 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 function buildChrome(){
   const nav = MENU.map(m => m.hr ? '<hr>' :
     '<a href="' + m.href + '"' + (m.key === PAGE ? ' class="active" aria-current="page"' : '') + '>' +
-    '<i style="--dot:' + (m.c ? COLORS[m.c] : '#fff') + '"></i>' + m.label + '</a>').join('');
-  const chips = MENU.filter(m => !m.hr).map(m => '<a href="' + m.href + '"' + (m.key === PAGE ? ' class="active"' : '') + '>' + m.label + '</a>').join('');
+    '<i style="--dot:' + (m.c ? COLORS[m.c] : '#fff') + '"></i>' + t(m.label) + '</a>').join('');
+  const chips = MENU.filter(m => !m.hr).map(m => '<a href="' + m.href + '"' + (m.key === PAGE ? ' class="active"' : '') + '>' + t(m.label) + '</a>').join('');
+  const brand = EN ? 'AI Incident Report' : 'AI 시말서';
+  const langBtn = '<button type="button" class="lang-btn" data-no-i18n data-lang="' + (EN ? 'ko' : 'en') + '" aria-label="' + (EN ? '한국어로 보기' : 'View in English') + '">🌐 ' + (EN ? '한국어' : 'English') + '</button>';
+  const year = Math.max(2026, new Date().getFullYear());
+  const copy = EN ? '© ' + year + ' AI Incident Report (AI 시말서). All rights reserved. · This page was made by AI, too.'
+                  : '© ' + year + ' AI 시말서. All rights reserved. · 이 페이지도 AI가 만들었습니다';
   document.body.insertAdjacentHTML('afterbegin',
     NENEP +
-    '<div class="notice" id="notice" hidden><a class="notice-body" id="noticeBody"><span class="tag">공지</span><span id="noticeText"></span></a><button class="notice-close" id="noticeClose" aria-label="공지 닫기">×</button></div>' +
-    '<aside class="side"><div class="side-card"><a href="./" class="brand"><svg><use href="#nenep"/></svg>AI 시말서</a>' +
-    '<nav>' + nav + '</nav></div>' +
-    '<a class="btn btn-red" data-link="subscribe"><span class="yt-dot"></span>구독하러 가기</a></aside>' +
-    '<header class="topbar"><div class="topbar-row"><a href="./" class="brand" style="padding:0"><svg><use href="#nenep"/></svg>AI 시말서</a>' +
-    '<a class="btn btn-red" data-link="subscribe">구독하러 가기</a></div><nav class="chips">' + chips + '</nav></header>');
+    '<div class="notice" id="notice" hidden><a class="notice-body" id="noticeBody"><span class="tag">' + t('공지') + '</span><span id="noticeText"></span></a><button class="notice-close" id="noticeClose" aria-label="' + t('공지 닫기') + '">×</button></div>' +
+    '<aside class="side"><div class="side-card"><a href="./" class="brand"><svg><use href="#nenep"/></svg>' + brand + '</a>' +
+    '<nav>' + nav + '</nav>' + langBtn + '</div>' +
+    '<a class="btn btn-red" data-link="subscribe"><span class="yt-dot"></span>' + t('구독하러 가기') + '</a></aside>' +
+    '<header class="topbar"><div class="topbar-row"><a href="./" class="brand" style="padding:0"><svg><use href="#nenep"/></svg>' + brand + '</a>' +
+    '<span class="topbar-right">' + langBtn + '<a class="btn btn-red" data-link="subscribe">' + t('구독하러 가기') + '</a></span></div><nav class="chips">' + chips + '</nav></header>');
   document.body.insertAdjacentHTML('beforeend',
     '<footer class="footer"><svg viewBox="0 0 200 230" aria-hidden="true"><use href="#nenep"/></svg>' +
-    '<h2>네넵이는 오늘도<br>사고 칠 예정입니다.</h2>' +
-    '<p class="lead">구독해서 감시해 주세요. 사장님 혼자서는 감당이 안 됩니다.</p>' +
-    '<a class="btn btn-red" data-link="subscribe"><span class="yt-dot"></span>구독하러 가기</a>' +
-    '<nav class="footer-nav">' + MENU.filter(m => !m.hr).map(m => '<a href="' + m.href + '">' + m.label + '</a>').join('') + '<a href="admin-demo.html">관리자 화면 구경</a></nav>' +
-    '<small>© AI 시말서 · 이 페이지도 AI가 만들었습니다</small></footer>' +
+    '<h2>' + t('네넵이는 오늘도<br>사고 칠 예정입니다.') + '</h2>' +
+    '<p class="lead">' + t('구독해서 감시해 주세요. 사장님 혼자서는 감당이 안 됩니다.') + '</p>' +
+    '<a class="btn btn-red" data-link="subscribe"><span class="yt-dot"></span>' + t('구독하러 가기') + '</a>' +
+    '<nav class="footer-nav">' + MENU.filter(m => !m.hr).map(m => '<a href="' + m.href + '">' + t(m.label) + '</a>').join('') + '<a href="admin-demo.html">' + t('관리자 화면 구경') + '</a></nav>' +
+    '<small data-no-i18n>' + copy + '</small></footer>' +
     '<div class="toast" id="toast" role="status" aria-live="polite"></div>');
 }
 
@@ -52,7 +60,7 @@ function buildChrome(){
 let toastTimer;
 function toast(msg){
   const el = $('#toast'); if (!el) return;
-  el.textContent = msg; el.classList.add('show');
+  el.textContent = t(msg); el.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 function linkTo(a, url){
@@ -70,6 +78,7 @@ function ytId(u){
 function thumb(u){ const id = ytId(u); return id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : ''; }
 function fmtDate(d){
   const m = (d || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m && EN) return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
   return m ? m[1] + '. ' + (+m[2]) + '. ' + (+m[3]) + '.' : '';
 }
 function isNew(d){
@@ -84,7 +93,7 @@ function color(s){ return COLORS[s && s.color] || COLORS.sky; }
 
 /* ---------- 공지·링크 ---------- */
 function renderNotice(n){
-  const text = ((n || {}).text || '').trim();
+  const text = (f(n, 'text') || '').trim();
   if (!text) return;
   $('#noticeText').textContent = text;
   const body = $('#noticeBody');
@@ -114,10 +123,10 @@ function videoCard(ep, s, withTag){
   const img = thumb(url);
   el.innerHTML =
     '<div class="vthumb">' + (img ? '<img loading="lazy" alt="" src="' + img + '">' : '') +
-    (withTag ? '<span class="vtag">' + esc(s.name) + '</span>' : '') +
+    (withTag ? '<span class="vtag">' + esc(f(s, 'name')) + '</span>' : '') +
     (isNew(ep.date) ? '<span class="vnew">NEW</span>' : '') + '</div>' +
-    '<div class="vbody"><span class="vtitle">' + esc(ep.title) + '</span>' +
-    '<span class="vdate">' + (url ? fmtDate(ep.date) : esc((ep.status || '').trim() || '공개 예정')) + '</span></div>';
+    '<div class="vbody"><span class="vtitle">' + esc(f(ep, 'title')) + '</span>' +
+    '<span class="vdate">' + (url ? fmtDate(ep.date) : esc((f(ep, 'status') || '').trim() || t('공개 예정'))) + '</span></div>';
   if (url) linkTo(el, url);
   return el;
 }
@@ -134,18 +143,18 @@ function renderLatest(series){
 /* ---------- 홈: 시리즈 카드 (261204 정리: 이름·요일·한 줄만, 편 목록은 시리즈 페이지에) ---------- */
 function renderSeriesCards(series, failed){
   const grid = $('#seriesGrid'); if (!grid) return;
-  if (failed) { grid.innerHTML = '<p class="load-fail">시리즈를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; return; }
+  if (failed) { grid.innerHTML = '<p class="load-fail">' + t('시리즈를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.') + '</p>'; return; }
   series.forEach(s => {
     const n = (Array.isArray(s.episodes) ? s.episodes : []).filter(e => http((e || {}).video)).length;
     const a = document.createElement('a');
     a.className = 'scard'; a.href = s.page || './';
     a.style.setProperty('--c', color(s));
     a.innerHTML =
-      '<span class="scard-tab">' + esc(s.sub || '') + '</span>' +
-      '<b>' + esc(s.name) + '</b>' +
-      '<span class="scard-when">🗓 ' + esc((s.day || '').replace(/^매주\s*/, '')) + '</span>' +
-      '<p>' + esc(s.desc) + '</p>' +
-      '<span class="go">' + n + '편 보러 가기 →</span>';
+      '<span class="scard-tab">' + esc(f(s, 'sub') || '') + '</span>' +
+      '<b>' + esc(f(s, 'name')) + '</b>' +
+      '<span class="scard-when">🗓 ' + esc((f(s, 'day') || '').replace(/^매주\s*/, '').replace(/^Every\s+/, '')) + '</span>' +
+      '<p>' + esc(f(s, 'desc')) + '</p>' +
+      '<span class="go">' + (EN ? 'See all ' + n + ' →' : n + '편 보러 가기 →') + '</span>';
     grid.appendChild(a);
   });
 }
@@ -154,14 +163,15 @@ function renderSeriesCards(series, failed){
 function renderSeriesPage(series, failed, channel){
   const s = series.find(x => x.key === PAGE);
   const grid = $('#epGrid');
-  if (!s) { if (grid) grid.innerHTML = '<p class="load-fail">편 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; return; }
+  if (!s) { if (grid) grid.innerHTML = '<p class="load-fail">' + t('편 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.') + '</p>'; return; }
   document.documentElement.style.setProperty('--c', color(s));
   const set = (id, v) => { const el = $('#' + id); if (el && v) el.textContent = v; };
-  set('sTab', '📁 ' + (s.tab || '') + ' · ' + (s.sub || ''));
-  set('sDesc', s.desc);
-  set('sDay', '🗓 ' + (s.day || '') + ' 공개');
+  set('sTab', '📁 ' + (f(s, 'tab') || '') + ' · ' + (f(s, 'sub') || ''));
+  set('sDesc', f(s, 'desc'));
+  set('sDay', '🗓 ' + (EN ? 'New ' + (f(s, 'day') || '').replace(/^Every/, 'every') : (s.day || '') + ' 공개'));
   const eps = newestFirst(s.episodes);
-  set('sCount', '지금까지 ' + eps.filter(e => http(e.video)).length + '편');
+  const cnt = eps.filter(e => http(e.video)).length;
+  set('sCount', EN ? cnt + (cnt === 1 ? ' episode' : ' episodes') + ' so far' : '지금까지 ' + cnt + '편');
   const latest = eps.find(e => http(e.video));
   const lb = $('#sLatest'); if (lb) linkTo(lb, latest ? latest.video : (s.video || channel));
   if (grid) eps.forEach(ep => grid.appendChild(videoCard(ep, s, false)));
@@ -170,7 +180,7 @@ function renderSeriesPage(series, failed, channel){
     const a = document.createElement('a');
     a.className = 'next'; a.href = x.page || './';
     a.style.setProperty('--c', color(x));
-    a.innerHTML = '<b>' + esc(x.name) + ' →</b><span>' + esc(x.sub) + ' · ' + esc(x.day || '') + '</span>';
+    a.innerHTML = '<b>' + esc(f(x, 'name')) + ' →</b><span>' + esc(f(x, 'sub')) + ' · ' + esc(f(x, 'day') || '') + '</span>';
     next.appendChild(a);
   });
 }
@@ -191,7 +201,7 @@ function bindCopy(){
   $$('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
     const card = btn.closest('.rule-card');
     if (await copyText($('.rule-text', card).textContent.trim())) {
-      stampCard(card); btn.textContent = '복사됨 ✓'; setTimeout(() => btn.textContent = '복사', 1800);
+      stampCard(card); btn.textContent = t('복사됨 ✓'); setTimeout(() => btn.textContent = t('복사'), 1800);
       toast('결재 완료! 지침이 복사됐어요.');
     } else toast('복사가 안 됐어요. 글자를 길게 눌러 직접 복사해 주세요.');
   }));
@@ -205,7 +215,7 @@ function bindCopy(){
   $$('.prompt-copy').forEach(btn => btn.addEventListener('click', async () => {
     const card = btn.closest('.prompt-card');
     if (await copyText($('.prompt-text', card).textContent.trim())) {
-      stampCard(card); btn.textContent = '복사됨 ✓'; setTimeout(() => btn.textContent = '복사', 1800);
+      stampCard(card); btn.textContent = t('복사됨 ✓'); setTimeout(() => btn.textContent = t('복사'), 1800);
       toast('복사 완료! AI 채팅창에 붙여 넣어 보세요.');
     } else toast('복사가 안 됐어요. 글자를 길게 눌러 직접 복사해 주세요.');
   }));
@@ -228,6 +238,7 @@ function redirectOldHash(){
 redirectOldHash();
 buildChrome();
 bindCopy();
+document.addEventListener('click', e => { const b = e.target.closest('.lang-btn'); if (b) I.set(b.dataset.lang); });
 (async function start(){
   let data = null;
   try {
@@ -243,5 +254,7 @@ bindCopy();
   if (PAGE === 'home') { renderLatest(series); renderSeriesCards(series, !ok); }
   else renderSeriesPage(series, !ok, L.channel);
   bindLinks(L);
+  I.apply(document.body);   // 영어 화면이면 쪽 글자를 영어로(한국어 화면은 아무것도 안 함)
+  I.reveal();
 })();
 })();

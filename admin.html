@@ -649,7 +649,10 @@ function fillForm(d){
 
 function readForm(){
   const d = clone(ORIGINAL);
-  d.notice = { text: $('#noticeText').value.trim(), link: $('#noticeLink').value.trim() };
+  /* 261208 영어 칸(text_en 등)은 지키고, 한국어를 바꾸면 그 칸의 옛 영어는 지움(영어 화면엔 한국어가 대신 나옴) */
+  const o0 = (ORIGINAL.notice || {});
+  d.notice = Object.assign({}, o0, { text: $('#noticeText').value.trim(), link: $('#noticeLink').value.trim() });
+  if (d.notice.text !== (o0.text || '')) delete d.notice.text_en;
   d.links = Object.assign(d.links || {}, {
     channel: $('#linkChannel').value.trim(),
     rule1: $('#linkRule1').value.trim(),
@@ -658,7 +661,7 @@ function readForm(){
   });
   document.querySelectorAll('.s-card').forEach((card, i) => {
     const s = d.series[i];
-    card.querySelectorAll('[data-f]').forEach(el => s[el.dataset.f] = el.value.trim());
+    card.querySelectorAll('[data-f]').forEach(el => { const k = el.dataset.f, v = el.value.trim(); if (v !== (s[k] || '')) delete s[k + '_en']; s[k] = v; });
     const c = card.querySelector('input[type=radio]:checked');
     if (c) s.color = c.value;
   });

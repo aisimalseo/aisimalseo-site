@@ -343,12 +343,16 @@ main .grid-bg{background:none}
 .s-hero{padding-top:48px;padding-bottom:40px}
 .footer{padding-top:56px}
 @media (min-width:901px){
+  /* 261208 메뉴는 배경 위에 뜬 카드(사장님 "왼쪽 메뉴에도 동일 배경을 넣어야지 / 팝업처럼 떠있다고 봐야지"):
+     배경·색 띠·바닥 검은 칸은 화면 왼쪽 끝부터 꽉 채우고, 글자만 안쪽 여백으로 메뉴 옆에 둠 */
   .side{left:calc(var(--gut) + 16px)}
-  main,.notice,.footer{margin-left:calc(var(--gut) + var(--side))}
-  .sec,.s-hero,.footer{padding-left:var(--padx);padding-right:calc(var(--padx) + var(--gut))}
-  .notice{padding-right:calc(52px + var(--gut))}
+  main,.notice,.footer{margin-left:0}
+  .sec,.s-hero,.footer{padding-left:calc(var(--gut) + var(--side) + var(--padx));padding-right:calc(var(--padx) + var(--gut))}
+  .notice{padding-left:calc(var(--gut) + var(--side) + 16px);padding-right:calc(52px + var(--gut))}
   .notice-close{right:calc(10px + var(--gut))}
 }
+/* 칸 두 개가 붙는 곳은 여백을 한 번만(시리즈 카드↔제보 칸 사이가 88px+로 벌어지던 것) */
+.sec.tight + .sec.tight,.hero + .sec.tight{padding-top:0}
 @media (max-width:900px){
   .hero{padding-top:36px;padding-bottom:48px}
   .sec.tight{padding-top:48px;padding-bottom:48px}

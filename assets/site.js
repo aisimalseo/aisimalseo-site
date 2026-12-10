@@ -137,7 +137,16 @@ function renderLatest(series){
   const all = [];
   series.forEach(s => newestFirst(s.episodes).forEach(ep => { if (http(ep.video)) all.push({ ep, s }); }));
   all.sort((a, b) => (b.ep.date || '').localeCompare(a.ep.date || ''));
-  all.slice(0, 4).forEach(x => box.appendChild(videoCard(x.ep, x.s, true)));
+  /* 261210 폰 첫 화면엔 가장 새 영상 하나를 제목 바로 아래에(사장님 "1 2번 적용하자").
+     아래 목록은 5개를 그려 두고 폰은 2~5번째, 넓은 화면은 1~4번째를 보여 줌(같은 영상이 두 번 안 나오게) */
+  const hero = $('#heroLatest');
+  if (hero && all[0]) {
+    const card = videoCard(all[0].ep, all[0].s, true);
+    const img = $('img', card); if (img) img.loading = 'eager';
+    $('.vthumb', card).insertAdjacentHTML('beforeend', '<span class="vplay" aria-hidden="true"></span>');
+    hero.appendChild(card);
+  } else if (hero) hero.hidden = true;
+  all.slice(0, 5).forEach(x => box.appendChild(videoCard(x.ep, x.s, true)));
 }
 
 /* ---------- 홈: 시리즈 카드 (261204 정리: 이름·요일·한 줄만, 편 목록은 시리즈 페이지에) ---------- */

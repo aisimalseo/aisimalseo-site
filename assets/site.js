@@ -14,7 +14,7 @@ const EN = I.en, t = I.t, f = I.f;
 const MENU = [
   { key:'home',    href:'./',            label:'홈' },
   { key:'silleon', href:'silleon.html',  label:'실전편',      c:'yellow' },
-  { key:'sajang',  href:'sajang.html',   label:'사장편',      c:'orange' },
+  { key:'sajang',  href:'sajang.html',   label:'활용편',      c:'orange' },
   { key:'info',    href:'info.html',     label:'AI 1분 정보', c:'lime' },
   { key:'simal',   href:'simal.html',    label:'시말서',      c:'sky' },
   { hr:true },

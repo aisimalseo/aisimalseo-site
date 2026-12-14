@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T22:06:52Z",
+  "updatedAt": "2026-12-14T09:27:26Z",
   "visitors": {
     "siteTag": "1f5a98bc35c147d38a2d1aa542734d24",
     "days": [
@@ -57,8 +57,8 @@
   "search": {
     "site": "sc-domain:aisimalseo.com",
     "range": {
-      "start": "2026-11-13",
-      "end": "2026-12-10"
+      "start": "2026-11-15",
+      "end": "2026-12-12"
     },
     "days": [
       {
@@ -112,6 +112,20 @@
       },
       {
         "date": "2026-12-10",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-11",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      {
+        "date": "2026-12-12",
         "clicks": 0,
         "impressions": 0,
         "ctr": 0,

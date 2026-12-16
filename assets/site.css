@@ -222,7 +222,7 @@ a.ep:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .template-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 
 /* ---------- 다른 시리즈 ---------- */
-.next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
 .next{display:flex;flex-direction:column;gap:4px;background:#fff;border:2px solid var(--ink);border-left:12px solid var(--c);border-radius:14px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink);text-decoration:none}
 .next b{font-size:19px;font-weight:900}
 .next span{font-size:14px;color:#555;font-weight:600}
@@ -295,7 +295,7 @@ a.ep:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 }
 
 /* 261204 홈 정리: 시리즈 카드 4장·제보 한 줄 */
-.scard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.scard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
 .scard{display:flex;flex-direction:column;gap:6px;background:#fff;border:2px solid var(--ink);border-top:12px solid var(--c);border-radius:14px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;color:inherit}
 .scard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .scard-tab{align-self:flex-start;font-size:12px;font-weight:800;background:var(--c);border:2px solid var(--ink);border-radius:6px;padding:0 8px}
@@ -309,7 +309,7 @@ a.ep:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .report-text h2{font-size:clamp(20px,2.4vw,26px)}
 .report-text p{color:#444;font-size:15px;margin-top:4px}
 .report-strip .template-btns{margin-top:0}
-@media (max-width:1180px){ .scard-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:640px){ .scard-grid{grid-template-columns:1fr} }
 @media (max-width:900px){
   .report-strip{flex-wrap:wrap;padding:16px}
   .report-strip .nenep-report{width:56px}

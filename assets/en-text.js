@@ -54,7 +54,7 @@ window.I18N.T = {
  "새로 올라온 영상": "New videos",
  "최근에 <mark>결재</mark> 올라온 영상": "Just sent up for <mark>approval</mark>",
  "시리즈": "Series",
- "서류철은 <mark>네 개</mark>입니다.": "There are <mark>four</mark> folders.",
+ "서류철은 <mark>세 개</mark>입니다.": "There are <mark>three</mark> folders.",
  "당신의 AI도 <mark>사고</mark>를 쳤습니까?": "Has your AI <mark>messed up</mark> too?",
  "유튜브 댓글로 제보해 주세요. 골라서 시말서로 다뤄 볼게요.": "Tell us in a YouTube comment. We'll pick some and turn them into incident reports.",
  "제보 양식 복사": "Copy report form",

@@ -6,6 +6,10 @@
 const FALLBACK_CHANNEL = "https://www.youtube.com/@aisimalseo";
 const COLORS = { sky:'var(--sky)', yellow:'var(--yellow)', orange:'var(--orange)', lime:'var(--lime)', pink:'var(--pink)' };
 const PAGE = document.body.dataset.page || 'home';
+/* 261216 서류철은 실전편·활용편·시말서 3개만(사장님). 1분 정보 쇼츠는 '새로 올라온 영상'에만 뜨고,
+   info.html은 검색·옛 링크로 들어온 분을 위해 그대로 둠 */
+const HIDDEN_SERIES = ['info'];
+const shown = list => list.filter(s => !HIDDEN_SERIES.includes(s.key));
 const NEW_DAYS = 7;   // 공개 뒤 며칠 동안 NEW 표시
 /* 261208 영어 화면: assets/en.js가 있으면 그걸로, 없으면 한국어 그대로 */
 const I = window.I18N || { lang:'ko', en:false, t:k => k, f:(o, k) => (o || {})[k], apply(){}, reveal(){}, set(){} };
@@ -15,7 +19,6 @@ const MENU = [
   { key:'home',    href:'./',            label:'홈' },
   { key:'silleon', href:'silleon.html',  label:'실전편',      c:'yellow' },
   { key:'sajang',  href:'sajang.html',   label:'활용편',      c:'orange' },
-  { key:'info',    href:'info.html',     label:'AI 1분 정보', c:'lime' },
   { key:'simal',   href:'simal.html',    label:'시말서',      c:'sky' },
   { hr:true },
   { key:'tools',   href:'tools.html',    label:'네넵이가 사용하는 도구', c:'pink' }
@@ -92,6 +95,12 @@ function newestFirst(eps){
 function color(s){ return COLORS[s && s.color] || COLORS.sky; }
 
 /* ---------- 공지·링크 ---------- */
+/* 261216 왼쪽 메뉴가 공지를 덮지 않게: 공지가 보이는 만큼 메뉴를 내리고, 공지가 올라가거나 닫히면 제자리(16px)로 */
+function placeSide(){
+  const n = $('#notice');
+  const below = n.hidden ? 0 : Math.max(0, n.getBoundingClientRect().bottom);
+  $('.side').style.top = (below + 16) + 'px';
+}
 function renderNotice(n){
   const text = (f(n, 'text') || '').trim();
   if (!text) return;
@@ -101,7 +110,10 @@ function renderNotice(n){
   if (http(link)) { body.href = link; body.target = '_blank'; body.rel = 'noopener'; body.append(' →'); }
   else if (/^#|\.html/.test(link)) { body.href = link; body.append(' →'); }
   $('#notice').hidden = false;
-  $('#noticeClose').addEventListener('click', () => { $('#notice').hidden = true; });
+  $('#noticeClose').addEventListener('click', () => { $('#notice').hidden = true; placeSide(); });
+  addEventListener('scroll', placeSide, { passive:true });
+  addEventListener('resize', placeSide);
+  placeSide();
 }
 function bindLinks(L){
   $$('[data-link]').forEach(a => {
@@ -153,7 +165,7 @@ function renderLatest(series){
 function renderSeriesCards(series, failed){
   const grid = $('#seriesGrid'); if (!grid) return;
   if (failed) { grid.innerHTML = '<p class="load-fail">' + t('시리즈를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.') + '</p>'; return; }
-  series.forEach(s => {
+  shown(series).forEach(s => {
     const n = (Array.isArray(s.episodes) ? s.episodes : []).filter(e => http((e || {}).video)).length;
     const a = document.createElement('a');
     a.className = 'scard'; a.href = s.page || './';
@@ -185,7 +197,7 @@ function renderSeriesPage(series, failed, channel){
   const lb = $('#sLatest'); if (lb) linkTo(lb, latest ? latest.video : (s.video || channel));
   if (grid) eps.forEach(ep => grid.appendChild(videoCard(ep, s, false)));
   const next = $('#nextGrid');
-  if (next) series.filter(x => x.key !== s.key).forEach(x => {
+  if (next) shown(series).filter(x => x.key !== s.key).forEach(x => {
     const a = document.createElement('a');
     a.className = 'next'; a.href = x.page || './';
     a.style.setProperty('--c', color(x));

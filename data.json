@@ -1,8 +1,8 @@
 {
   "notice": {
-    "text": "활용 5편 공개! 클로드 창 하나로 챗GPT·제미나이까지 부리기",
-    "link": "https://youtu.be/t5Fl5xryUw0",
-    "text_en": "AI Tips Ep. 5 is out! Run ChatGPT & Gemini from one Claude window"
+    "text": "실전 5편 공개! 잘되는 유튜브 영상 7편, AI한테 다 보여 줬더니",
+    "link": "https://youtu.be/1TR9K0u0MCE",
+    "text_en": "Hands-On Ep. 5 is out! We showed AI 7 YouTube videos that did well"
   },
   "links": {
     "channel": "https://www.youtube.com/@aisimalseo",
@@ -26,7 +26,8 @@
         { "title": "1편 · 0원 홈페이지 만들기", "video": "https://youtu.be/zedq51ih1eQ", "date": "2026-11-18", "status": "", "title_en": "Ep. 1 · Build a $0 Website" },
         { "title": "2편 · 말만 하면 바뀌는 0원 연결법", "video": "https://youtu.be/3ACrxU-ys98", "date": "2026-11-25", "status": "", "title_en": "Ep. 2 · Edit Your $0 Website Just by Talking" },
         { "title": "3편 · 방문자 통계·구글 검색 숫자 한 화면에", "video": "https://youtu.be/2eH964Dqa-A", "date": "2026-12-02", "status": "", "title_en": "Ep. 3 · Visitor Stats & Google Search Data on One Screen" },
-        { "title": "4편 · 쓰레드 자동화로 쿠팡 파트너스 수익 가능할까?", "video": "https://youtu.be/xa92VvZ4hIE", "date": "2026-12-09", "status": "", "title_en": "Ep. 4 · Can Threads Automation Earn Coupang Partners Money?" }
+        { "title": "4편 · 쓰레드 자동화로 쿠팡 파트너스 수익 가능할까?", "video": "https://youtu.be/xa92VvZ4hIE", "date": "2026-12-09", "status": "", "title_en": "Ep. 4 · Can Threads Automation Earn Coupang Partners Money?" },
+        { "title": "5편 · 잘되는 유튜브 영상 7편, AI한테 다 보여 줬더니", "video": "https://youtu.be/1TR9K0u0MCE", "date": "2026-12-16", "status": "", "title_en": "Ep. 5 · We Showed AI 7 YouTube Videos That Did Well" }
       ],
       "tab_en": "Folder 1",
       "name_en": "Hands-On",

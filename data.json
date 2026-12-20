@@ -1,8 +1,8 @@
 {
   "notice": {
-    "text": "실전 5편 공개! 잘되는 유튜브 영상 7편, AI한테 다 보여 줬더니",
-    "link": "https://youtu.be/1TR9K0u0MCE",
-    "text_en": "Hands-On Ep. 5 is out! We showed AI 7 YouTube videos that did well"
+    "text": "활용 6편 공개! 클로드 스킬 50개를 껐습니다",
+    "link": "https://youtu.be/mMNY-kxy-ZY",
+    "text_en": "AI Tips Ep. 6 is out! I turned off 50 Claude skills"
   },
   "links": {
     "channel": "https://www.youtube.com/@aisimalseo",
@@ -50,7 +50,8 @@
         { "title": "2편 · 챗·코워크·코드 기억 하나로 합치기", "video": "https://youtu.be/RU7yvM94PbE", "date": "2026-11-22", "status": "", "title_en": "Ep. 2 · Merge Chat, Cowork & Code Memory into One" },
         { "title": "3편 · 챗GPT·제미나이·클로드 직접 비교", "video": "https://youtu.be/aUl0mVfWnqo", "date": "2026-11-29", "status": "", "title_en": "Ep. 3 · ChatGPT vs Gemini vs Claude, Side by Side" },
         { "title": "4편 · 얼굴 없이, 전부 AI로 유튜브 만들기", "video": "https://youtu.be/tiMSOqB2nNk", "date": "2026-12-06", "status": "", "title_en": "Ep. 4 · A Faceless YouTube Channel, All Made with AI" },
-        { "title": "5편 · 클로드 창 하나로 챗GPT·제미나이까지 부리기", "video": "https://youtu.be/t5Fl5xryUw0", "date": "2026-12-13", "status": "", "title_en": "Ep. 5 · Run ChatGPT & Gemini from One Claude Window" }
+        { "title": "5편 · 클로드 창 하나로 챗GPT·제미나이까지 부리기", "video": "https://youtu.be/t5Fl5xryUw0", "date": "2026-12-13", "status": "", "title_en": "Ep. 5 · Run ChatGPT & Gemini from One Claude Window" },
+        { "title": "6편 · 클로드 스킬 50개를 껐습니다", "video": "https://youtu.be/mMNY-kxy-ZY", "date": "2026-12-20", "status": "", "title_en": "Ep. 6 · I Turned Off 50 Claude Skills" }
       ],
       "tab_en": "Folder 2",
       "name_en": "AI Tips",

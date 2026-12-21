@@ -49,12 +49,21 @@ function buildChrome(){
     '<a class="btn btn-red" data-link="subscribe"><span class="yt-dot"></span>' + t('구독하러 가기') + '</a></aside>' +
     '<header class="topbar"><div class="topbar-row"><a href="./" class="brand" style="padding:0"><svg><use href="#nenep"/></svg>' + brand + '</a>' +
     '<span class="topbar-right">' + langBtn + '<a class="btn btn-red" data-link="subscribe">' + t('구독하러 가기') + '</a></span></div><nav class="chips">' + chips + '</nav></header>');
+  const TOOLS = [
+    ['🧠', 'AI 두뇌', 'Claude · ChatGPT · Gemini'],
+    ['🎙️', '목소리', 'Typecast'],
+    ['🎬', '영상 만들기', 'FFmpeg · Node.js · Python · OBS'],
+    ['🚀', '올리기·자동화', 'GitHub · Cloudflare · YouTube API']
+  ];
+  const toolsBox = PAGE === 'home' ? '<div class="footer-tools"><b>' + t('네넵이가 쓰는 도구') + '</b><ul>' +
+    TOOLS.map(x => '<li><span>' + x[0] + ' ' + t(x[1]) + '</span><em data-no-i18n>' + x[2] + '</em></li>').join('') +
+    '</ul><a href="tools.html">' + t('도구·장비 전체 보기 →') + '</a></div>' : '';
   document.body.insertAdjacentHTML('beforeend',
     '<footer class="footer"><svg viewBox="0 0 200 230" aria-hidden="true"><use href="#nenep"/></svg>' +
     '<h2>' + t('네넵이는 오늘도<br>사고 칠 예정입니다.') + '</h2>' +
     '<p class="lead">' + t('구독해서 감시해 주세요. 사장님 혼자서는 감당이 안 됩니다.') + '</p>' +
     '<a class="btn btn-red" data-link="subscribe"><span class="yt-dot"></span>' + t('구독하러 가기') + '</a>' +
-    '<nav class="footer-nav">' + MENU.filter(m => !m.hr).map(m => '<a href="' + m.href + '">' + t(m.label) + '</a>').join('') + '<a href="admin-demo.html">' + t('관리자 화면 구경') + '</a></nav>' +
+    '<nav class="footer-nav">' + MENU.filter(m => !m.hr).map(m => '<a href="' + m.href + '">' + t(m.label) + '</a>').join('') + '<a href="admin-demo.html">' + t('관리자 화면 구경') + '</a></nav>' + toolsBox +
     '<small data-no-i18n>' + copy + '</small></footer>' +
     '<div class="toast" id="toast" role="status" aria-live="polite"></div>');
 }

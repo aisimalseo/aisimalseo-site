@@ -1,8 +1,8 @@
 {
   "notice": {
-    "text": "활용 6편 공개! 클로드 스킬 50개를 껐습니다",
-    "link": "https://youtu.be/mMNY-kxy-ZY",
-    "text_en": "AI Tips Ep. 6 is out! I turned off 50 Claude skills"
+    "text": "실전 6편 공개! 블로그 자동화 시도해 보았습니다",
+    "link": "https://youtu.be/7XSnIEK3hfY",
+    "text_en": "Hands-On Ep. 6 is out! We tried automating a blog with AI"
   },
   "links": {
     "channel": "https://www.youtube.com/@aisimalseo",
@@ -27,7 +27,8 @@
         { "title": "2편 · 말만 하면 바뀌는 0원 연결법", "video": "https://youtu.be/3ACrxU-ys98", "date": "2026-11-25", "status": "", "title_en": "Ep. 2 · Edit Your $0 Website Just by Talking" },
         { "title": "3편 · 방문자 통계·구글 검색 숫자 한 화면에", "video": "https://youtu.be/2eH964Dqa-A", "date": "2026-12-02", "status": "", "title_en": "Ep. 3 · Visitor Stats & Google Search Data on One Screen" },
         { "title": "4편 · 쓰레드 자동화로 쿠팡 파트너스 수익 가능할까?", "video": "https://youtu.be/xa92VvZ4hIE", "date": "2026-12-09", "status": "", "title_en": "Ep. 4 · Can Threads Automation Earn Coupang Partners Money?" },
-        { "title": "5편 · 잘되는 유튜브 영상 7편, AI한테 다 보여 줬더니", "video": "https://youtu.be/1TR9K0u0MCE", "date": "2026-12-16", "status": "", "title_en": "Ep. 5 · We Showed AI 7 YouTube Videos That Did Well" }
+        { "title": "5편 · 잘되는 유튜브 영상 7편, AI한테 다 보여 줬더니", "video": "https://youtu.be/1TR9K0u0MCE", "date": "2026-12-16", "status": "", "title_en": "Ep. 5 · We Showed AI 7 YouTube Videos That Did Well" },
+        { "title": "6편 · 블로그 자동화 시도해 보았습니다", "video": "https://youtu.be/7XSnIEK3hfY", "date": "2026-12-23", "status": "", "title_en": "Ep. 6 · We Tried Automating a Blog with AI" }
       ],
       "tab_en": "Folder 1",
       "name_en": "Hands-On",

@@ -1,8 +1,8 @@
 {
   "notice": {
-    "text": "실전 6편 공개! 블로그 자동화 시도해 보았습니다",
-    "link": "https://youtu.be/7XSnIEK3hfY",
-    "text_en": "Hands-On Ep. 6 is out! We tried automating a blog with AI"
+    "text": "활용 7편 공개! 클로드 사용량, 왜 금방 바닥날까",
+    "link": "https://youtu.be/TK_k1mB97aQ",
+    "text_en": "AI Tips Ep. 7 is out! Why does Claude usage run out so fast?"
   },
   "links": {
     "channel": "https://www.youtube.com/@aisimalseo",
@@ -52,7 +52,8 @@
         { "title": "3편 · 챗GPT·제미나이·클로드 직접 비교", "video": "https://youtu.be/aUl0mVfWnqo", "date": "2026-11-29", "status": "", "title_en": "Ep. 3 · ChatGPT vs Gemini vs Claude, Side by Side" },
         { "title": "4편 · 얼굴 없이, 전부 AI로 유튜브 만들기", "video": "https://youtu.be/tiMSOqB2nNk", "date": "2026-12-06", "status": "", "title_en": "Ep. 4 · A Faceless YouTube Channel, All Made with AI" },
         { "title": "5편 · 클로드 창 하나로 챗GPT·제미나이까지 부리기", "video": "https://youtu.be/t5Fl5xryUw0", "date": "2026-12-13", "status": "", "title_en": "Ep. 5 · Run ChatGPT & Gemini from One Claude Window" },
-        { "title": "6편 · 클로드 스킬 50개를 껐습니다", "video": "https://youtu.be/mMNY-kxy-ZY", "date": "2026-12-20", "status": "", "title_en": "Ep. 6 · I Turned Off 50 Claude Skills" }
+        { "title": "6편 · 클로드 스킬 50개를 껐습니다", "video": "https://youtu.be/mMNY-kxy-ZY", "date": "2026-12-20", "status": "", "title_en": "Ep. 6 · I Turned Off 50 Claude Skills" },
+        { "title": "7편 · 클로드 사용량, 왜 금방 바닥날까", "video": "https://youtu.be/TK_k1mB97aQ", "date": "2026-12-27", "status": "", "title_en": "Ep. 7 · Why Does Claude Usage Run Out So Fast?" }
       ],
       "tab_en": "Folder 2",
       "name_en": "AI Tips",
@@ -92,7 +93,8 @@
         { "title": "AI한테 말하면 3D 설계 끝", "video": "https://youtube.com/shorts/8DJWFQDsQyQ", "date": "2026-12-23", "status": "", "title_en": "Just ask AI, and your 3D design is done" },
         { "title": "같은 말로 AI 다섯 곳에 크리스마스 사진 시켜 봤습니다", "video": "https://youtube.com/shorts/Vty1iTxswHw", "date": "2026-12-24", "status": "", "title_en": "We Asked 5 AIs for a Christmas Photo with the Same Words" },
         { "title": "내가 클로드를 쓰는 이유 5가지", "video": "https://youtube.com/shorts/6grNzzAwgvI", "date": "2026-12-25", "status": "", "title_en": "5 Reasons I Use Claude" },
-        { "title": "AI 무료 한도, 회사 셋 다 숫자를 안 알려 줘요", "video": "https://youtube.com/shorts/HhonhQGRaEo", "date": "2026-12-26", "status": "", "title_en": "AI free limits: none of the 3 companies tell you the numbers" }
+        { "title": "AI 무료 한도, 회사 셋 다 숫자를 안 알려 줘요", "video": "https://youtube.com/shorts/HhonhQGRaEo", "date": "2026-12-26", "status": "", "title_en": "AI free limits: none of the 3 companies tell you the numbers" },
+        { "title": "클로드 스킬 93개 깔고 추천하는 딱 3개", "video": "https://youtube.com/shorts/y4SWUsLGr9g", "date": "2026-12-27", "status": "", "title_en": "I installed 93 Claude skills. Here are the only 3 I recommend" }
       ],
       "tab_en": "Folder 3",
       "name_en": "AI in a Minute",

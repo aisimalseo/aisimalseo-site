@@ -1,8 +1,8 @@
 {
   "notice": {
-    "text": "활용 7편 공개! 클로드 사용량, 왜 금방 바닥날까",
-    "link": "https://youtu.be/TK_k1mB97aQ",
-    "text_en": "AI Tips Ep. 7 is out! Why does Claude usage run out so fast?"
+    "text": "새 영상 공개! 코딩 없이 클로드로 홈페이지 만들었는데, 손님이 안 오는 이유",
+    "link": "https://youtu.be/PiNptQGetqw",
+    "text_en": "New video! I built a website with Claude, no coding. So why don't visitors come?"
   },
   "links": {
     "channel": "https://www.youtube.com/@aisimalseo",
@@ -28,7 +28,8 @@
         { "title": "3편 · 방문자 통계·구글 검색 숫자 한 화면에", "video": "https://youtu.be/2eH964Dqa-A", "date": "2026-12-02", "status": "", "title_en": "Ep. 3 · Visitor Stats & Google Search Data on One Screen" },
         { "title": "4편 · 쓰레드 자동화로 쿠팡 파트너스 수익 가능할까?", "video": "https://youtu.be/xa92VvZ4hIE", "date": "2026-12-09", "status": "", "title_en": "Ep. 4 · Can Threads Automation Earn Coupang Partners Money?" },
         { "title": "5편 · 잘되는 유튜브 영상 7편, AI한테 다 보여 줬더니", "video": "https://youtu.be/1TR9K0u0MCE", "date": "2026-12-16", "status": "", "title_en": "Ep. 5 · We Showed AI 7 YouTube Videos That Did Well" },
-        { "title": "6편 · 블로그 자동화 시도해 보았습니다", "video": "https://youtu.be/7XSnIEK3hfY", "date": "2026-12-23", "status": "", "title_en": "Ep. 6 · We Tried Automating a Blog with AI" }
+        { "title": "6편 · 블로그 자동화 시도해 보았습니다", "video": "https://youtu.be/7XSnIEK3hfY", "date": "2026-12-23", "status": "", "title_en": "Ep. 6 · We Tried Automating a Blog with AI" },
+        { "title": "코딩 없이 클로드로 홈페이지 만들었는데, 손님이 안 오는 이유 (실전 1~3편 요약)", "video": "https://youtu.be/PiNptQGetqw", "date": "2026-12-30", "status": "", "title_en": "I Built a Website with Claude, No Coding. So Why Don't Visitors Come? (Hands-On Ep. 1–3 Recap)" }
       ],
       "tab_en": "Folder 1",
       "name_en": "Hands-On",

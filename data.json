@@ -1,8 +1,8 @@
 {
   "notice": {
-    "text": "새 영상 공개! 코딩 없이 클로드로 홈페이지 만들었는데, 손님이 안 오는 이유",
+    "text": "새 영상 공개! 클로드로 0원 홈페이지 만들기 | 코딩 없이 만들고 방문자 확인까지",
     "link": "https://youtu.be/PiNptQGetqw",
-    "text_en": "New video! I built a website with Claude, no coding. So why don't visitors come?"
+    "text_en": "New video! Build a Free Website with Claude | No Coding, Through to Checking Visitors"
   },
   "links": {
     "channel": "https://www.youtube.com/@aisimalseo",
@@ -29,7 +29,7 @@
         { "title": "4편 · 쓰레드 자동화로 쿠팡 파트너스 수익 가능할까?", "video": "https://youtu.be/xa92VvZ4hIE", "date": "2026-12-09", "status": "", "title_en": "Ep. 4 · Can Threads Automation Earn Coupang Partners Money?" },
         { "title": "5편 · 잘되는 유튜브 영상 7편, AI한테 다 보여 줬더니", "video": "https://youtu.be/1TR9K0u0MCE", "date": "2026-12-16", "status": "", "title_en": "Ep. 5 · We Showed AI 7 YouTube Videos That Did Well" },
         { "title": "6편 · 블로그 자동화 시도해 보았습니다", "video": "https://youtu.be/7XSnIEK3hfY", "date": "2026-12-23", "status": "", "title_en": "Ep. 6 · We Tried Automating a Blog with AI" },
-        { "title": "코딩 없이 클로드로 홈페이지 만들었는데, 손님이 안 오는 이유 (실전 1~3편 요약)", "video": "https://youtu.be/PiNptQGetqw", "date": "2026-12-30", "status": "", "title_en": "I Built a Website with Claude, No Coding. So Why Don't Visitors Come? (Hands-On Ep. 1–3 Recap)" }
+        { "title": "클로드로 0원 홈페이지 만들기 | 코딩 없이 만들고 방문자 확인까지", "video": "https://youtu.be/PiNptQGetqw", "date": "2026-12-30", "status": "", "title_en": "Build a Free Website with Claude | No Coding, Through to Checking Visitors" }
       ],
       "tab_en": "Folder 1",
       "name_en": "Hands-On",
@@ -53,7 +53,7 @@
         { "title": "3편 · 챗GPT·제미나이·클로드 직접 비교", "video": "https://youtu.be/aUl0mVfWnqo", "date": "2026-11-29", "status": "", "title_en": "Ep. 3 · ChatGPT vs Gemini vs Claude, Side by Side" },
         { "title": "4편 · 얼굴 없이, 전부 AI로 유튜브 만들기", "video": "https://youtu.be/tiMSOqB2nNk", "date": "2026-12-06", "status": "", "title_en": "Ep. 4 · A Faceless YouTube Channel, All Made with AI" },
         { "title": "5편 · 클로드 창 하나로 챗GPT·제미나이까지 부리기", "video": "https://youtu.be/t5Fl5xryUw0", "date": "2026-12-13", "status": "", "title_en": "Ep. 5 · Run ChatGPT & Gemini from One Claude Window" },
-        { "title": "6편 · 클로드 스킬 50개를 껐습니다", "video": "https://youtu.be/mMNY-kxy-ZY", "date": "2026-12-20", "status": "", "title_en": "Ep. 6 · I Turned Off 50 Claude Skills" },
+        { "title": "6편 · 클로드 스킬, 뭐부터 깔아야 할까? | 93개 깔고 지금 쓰는 6개", "video": "https://youtu.be/mMNY-kxy-ZY", "date": "2026-12-20", "status": "", "title_en": "Ep. 6 · Claude Skills: Which Should You Install First? | 93 Installed, 6 in Use" },
         { "title": "7편 · 클로드 사용량, 왜 금방 바닥날까", "video": "https://youtu.be/TK_k1mB97aQ", "date": "2026-12-27", "status": "", "title_en": "Ep. 7 · Why Does Claude Usage Run Out So Fast?" }
       ],
       "tab_en": "Folder 2",
